@@ -11,21 +11,16 @@ Update the connection settings below before running any scripts.
 DB_CONFIG = {
     "server": "rasmastertable.database.windows.net",
     "database": "rasmaster",
-    "driver": "{ODBC Driver 17 for SQL Server}",
-    "trusted_connection": False,             # Azure SQL requires SQL Auth
     "username": "YOUR_USERNAME",             # <-- UPDATE THIS
     "password": "YOUR_PASSWORD",             # <-- UPDATE THIS
 }
 
 # Secondary: On-prem PRODTEST (if needed)
 DB_CONFIG_SECONDARY = {
-    "server": "10.193.10.111",
-    "port": "1528",
-    "database": "PRODTEST",                  # Adjust if different
-    "driver": "{ODBC Driver 17 for SQL Server}",
-    "trusted_connection": True,              # On-prem may use Windows Auth
-    "username": "",
-    "password": "",
+    "server": "10.193.10.111:1528",
+    "database": "PRODTEST",
+    "username": "YOUR_USERNAME",             # <-- UPDATE THIS
+    "password": "YOUR_PASSWORD",             # <-- UPDATE THIS
 }
 
 # ============================================================

@@ -1,42 +1,32 @@
 """
 RAS Data Profiler — Database Connection Utility
 =================================================
+Uses pymssql (direct SQL Server connection, no ODBC driver needed)
 """
 
-import pyodbc
+import pymssql
 import pandas as pd
 from config import DB_CONFIG, DB_CONFIG_SECONDARY
 
 
 def get_connection(use_secondary=False):
-    """Get a pyodbc connection to the RAS SQL Server."""
+    """Get a pymssql connection to the RAS SQL Server."""
     cfg = DB_CONFIG_SECONDARY if use_secondary else DB_CONFIG
 
-    if cfg["trusted_connection"]:
-        conn_str = (
-            f"DRIVER={cfg['driver']};"
-            f"SERVER={cfg['server']};"
-            f"DATABASE={cfg['database']};"
-            f"Trusted_Connection=yes;"
-        )
-    else:
-        conn_str = (
-            f"DRIVER={cfg['driver']};"
-            f"SERVER={cfg['server']};"
-            f"DATABASE={cfg['database']};"
-            f"UID={cfg['username']};"
-            f"PWD={cfg['password']};"
-        )
-
     try:
-        conn = pyodbc.connect(conn_str, timeout=30)
+        conn = pymssql.connect(
+            server=cfg["server"],
+            database=cfg["database"],
+            user=cfg["username"],
+            password=cfg["password"],
+            login_timeout=30,
+        )
         print(f"[OK] Connected to {cfg['server']} / {cfg['database']}")
         return conn
     except Exception as e:
         print(f"[ERROR] Connection failed: {e}")
         print(f"  Server: {cfg['server']}")
         print(f"  Database: {cfg['database']}")
-        print(f"  Driver: {cfg['driver']}")
         raise
 
 

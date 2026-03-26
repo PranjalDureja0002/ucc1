@@ -7,12 +7,8 @@ Generates comprehensive data quality analysis across all key tables and views.
 
 ### Prerequisites
 ```bash
-pip install pyodbc pandas openpyxl
+pip install pymssql pandas openpyxl
 ```
-
-You also need **ODBC Driver 17 for SQL Server** installed:
-- Windows: Usually pre-installed, or download from Microsoft
-- Linux: `sudo apt-get install msodbcsql17`
 
 ### Configuration
 Edit `config.py` and update:

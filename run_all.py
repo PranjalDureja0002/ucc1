@@ -53,19 +53,18 @@ def main():
 
     # Check dependencies
     try:
-        import pyodbc
+        import pymssql
         import openpyxl
-        print("[OK] pyodbc installed")
+        print("[OK] pymssql installed")
         print("[OK] openpyxl installed")
     except ImportError as e:
         print(f"[ERROR] Missing dependency: {e}")
-        print("  Run: pip install pyodbc pandas openpyxl")
+        print("  Run: pip install pymssql pandas openpyxl")
         sys.exit(1)
 
     print("\n[IMPORTANT] Before running:")
     print("  1. Update config.py with your SQL Server connection details")
     print("  2. Ensure you have network access to the SQL Server")
-    print("  3. Ensure ODBC Driver 17 for SQL Server is installed")
     print()
 
     input("Press Enter to start, or Ctrl+C to cancel...")
